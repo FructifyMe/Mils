@@ -79,6 +79,7 @@
   .damage-type { font-size: 13px; font-weight: 600; color: var(--text); }
   .damage-meta { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
   .sev-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+  .sev-high { background: var(--red-pale); color: var(--red); }
   .sev-mod { background: var(--orange-pale); color: var(--orange); }
   .sev-low { background: #fef9e7; color: #a16207; }
 
@@ -94,6 +95,7 @@
   .cond-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
   .cond-good { background: var(--green-pale); color: var(--green); }
   .cond-fair { background: var(--orange-pale); color: var(--orange); }
+  .cond-poor { background: var(--red-pale); color: var(--red); }
 
   /* Contact card */
   .contact-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: 800; flex-shrink: 0; }
@@ -201,7 +203,7 @@
     <div class="card stat-card">
       <div class="stat-label">Est. Job Value</div>
       <div class="stat-value green">$3.60M</div>
-      <div class="stat-sub">80,000 sq yd · Crack Fill & Sealcoat</div>
+      <div class="stat-sub">80,000 sq yd · Mill &amp; Overlay</div>
     </div>
     <div class="card stat-card">
       <div class="stat-label">PCI Rating</div>
@@ -231,37 +233,37 @@
               <tbody>
                 <tr>
                   <td><strong>Entrance Apron</strong></td>
-                  <td><span class="pci-pill pci-3">3</span></td>
-                  <td><span class="cond-pill cond-good">Good</span></td>
-                  <td>Dark charcoal — minimal wear</td>
+                  <td><span class="pci-pill pci-5">5</span></td>
+                  <td><span class="cond-pill cond-fair">Fair</span></td>
+                  <td>Darker charcoal — less worn than main fields</td>
                   <td style="color:var(--text-soft);">15%</td>
                 </tr>
                 <tr>
                   <td><strong>Main Lot (North)</strong></td>
-                  <td><span class="pci-pill pci-5">5</span></td>
-                  <td><span class="cond-pill cond-fair">Fair</span></td>
-                  <td>Medium-dark gray oxidation</td>
+                  <td><span class="pci-pill pci-3">7</span></td>
+                  <td><span class="cond-pill cond-poor">Poor</span></td>
+                  <td>Light-gray oxidation + transverse cracking</td>
                   <td style="color:var(--text-soft);">40%</td>
                 </tr>
                 <tr>
                   <td><strong>Main Lot (South)</strong></td>
-                  <td><span class="pci-pill pci-5">5</span></td>
-                  <td><span class="cond-pill cond-fair">Fair</span></td>
-                  <td>Oxidation + fading striping</td>
+                  <td><span class="pci-pill pci-3">7</span></td>
+                  <td><span class="cond-pill cond-poor">Poor</span></td>
+                  <td>Heavy oxidation + fading striping + cracking</td>
                   <td style="color:var(--text-soft);">30%</td>
                 </tr>
                 <tr>
                   <td><strong>Drive Lanes</strong></td>
-                  <td><span class="pci-pill pci-4">4</span></td>
-                  <td><span class="cond-pill cond-fair">Fair</span></td>
-                  <td>Medium-dark gray, early edge wear</td>
+                  <td><span class="pci-pill pci-5">6</span></td>
+                  <td><span class="cond-pill cond-fair">Fair/Poor</span></td>
+                  <td>Medium gray, edge wear + early cracking</td>
                   <td style="color:var(--text-soft);">10%</td>
                 </tr>
                 <tr>
                   <td><strong>Perimeter Edges</strong></td>
-                  <td><span class="pci-pill pci-5">5</span></td>
-                  <td><span class="cond-pill cond-fair">Fair</span></td>
-                  <td>Minor edge deterioration</td>
+                  <td><span class="pci-pill pci-3">7</span></td>
+                  <td><span class="cond-pill cond-poor">Poor</span></td>
+                  <td>Edge deterioration + cracking advancing inward</td>
                   <td style="color:var(--text-soft);">5%</td>
                 </tr>
               </tbody>
@@ -275,24 +277,31 @@
         <div class="card-header"><h2>⚠️ Damage Inventory</h2></div>
         <div class="card-body">
           <div class="damage-item">
-            <div class="damage-dot dot-mod"></div>
+            <div class="damage-dot dot-high"></div>
             <div>
-              <div class="damage-type">Fading / Oxidation <span class="sev-badge sev-mod">Moderate</span></div>
-              <div class="damage-meta">65% of lot · Main parking fields (north + south). Surface shifted from jet black to medium-dark gray — binder oxidizing, 5–10 yrs since last treatment.</div>
+              <div class="damage-type">Transverse Cracking <span class="sev-badge sev-high">High</span></div>
+              <div class="damage-meta">70% of lot · Main parking fields (north + south). Cracking lines clearly visible at zoom 21 satellite — structural threshold crossed. This is the key indicator that crack fill will not hold; mill &amp; overlay required.</div>
+            </div>
+          </div>
+          <div class="damage-item">
+            <div class="damage-dot dot-high"></div>
+            <div>
+              <div class="damage-type">Fading / Oxidation <span class="sev-badge sev-high">High</span></div>
+              <div class="damage-meta">65% of lot · Main parking fields (north + south). Surface shifted to light-to-medium gray — binder heavily oxidized. Zoom 18 confirms lighter surface tone than original zoom 19/20 assessment indicated.</div>
             </div>
           </div>
           <div class="damage-item">
             <div class="damage-dot dot-mod"></div>
             <div>
               <div class="damage-type">Striping Faded <span class="sev-badge sev-mod">Moderate</span></div>
-              <div class="damage-meta">40% of lot · Main parking lot. Lines partially readable but fading — directional markings not visible from satellite altitude.</div>
+              <div class="damage-meta">40% of lot · Main parking lot. Lines partially readable but fading — directional markings not visible from satellite altitude. Full re-stripe required as part of mill &amp; overlay scope.</div>
             </div>
           </div>
           <div class="damage-item">
-            <div class="damage-dot dot-low"></div>
+            <div class="damage-dot dot-mod"></div>
             <div>
-              <div class="damage-type">Edge Deterioration <span class="sev-badge sev-low">Low</span></div>
-              <div class="damage-meta">10% of lot · Perimeter edges along landscaping. Minor crumbling at lot borders; will worsen with freeze-thaw cycles.</div>
+              <div class="damage-type">Edge Deterioration <span class="sev-badge sev-mod">Moderate</span></div>
+              <div class="damage-meta">10% of lot · Perimeter edges advancing inward. Crumbling at lot borders — will accelerate without mill &amp; overlay treatment. Freeze-thaw cycles widen edge cracks.</div>
             </div>
           </div>
         </div>
@@ -320,7 +329,7 @@
             <div class="score-row">
               <div class="score-label">PCI Severity</div>
               <div class="score-bar-wrap"><div class="score-bar" style="width:80%;background:#c8611a;"></div></div>
-              <div class="score-pts">15/25</div>
+              <div class="score-pts">20/25</div>
             </div>
             <div class="score-row">
               <div class="score-label">Owner Accessibility</div>
@@ -373,7 +382,7 @@
       <div class="value-highlight">
         <div class="label">Estimated Job Value</div>
         <div class="amount">$3,600,000</div>
-        <div class="sub">80,000 sq yd × $27.00 · Crack Fill & Patch + Sealcoat</div>
+        <div class="sub">80,000 sq yd × $45.00 · Mill &amp; Overlay</div>
       </div>
 
     </div>
