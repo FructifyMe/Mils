@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prospect Dashboard — 50 Constitution Blvd, Franklin MA</title>
+<style>
+  :root {
+    --blue: #2E5090;
+    --blue-light: #4a70b8;
+    --blue-pale: #e8eef8;
+    --green: #2e7d5a;
+    --green-pale: #e6f4ed;
+    --orange: #c8611a;
+    --orange-pale: #fdf0e6;
+    --red: #c0392b;
+    --red-pale: #fdecea;
+    --gray: #6b7280;
+    --gray-light: #f3f4f6;
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --text-soft: #6b7280;
+    --white: #ffffff;
+    --shadow: 0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.05);
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; color: var(--text); font-size: 14px; }
+
+  /* Header */
+  .header { background: var(--blue); padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .cassidy-badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.30); border-radius: 8px; padding: 6px 14px; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .header h1 { color: #fff; font-size: 18px; font-weight: 700; }
+  .header-sub { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 2px; }
+  .tier-badge { background: #f59e0b; color: #fff; font-size: 13px; font-weight: 800; padding: 7px 18px; border-radius: 20px; letter-spacing: 0.05em; }
+
+  /* Layout */
+  .main { max-width: 1200px; margin: 0 auto; padding: 24px 24px 48px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-65-35 { display: grid; grid-template-columns: 1.8fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .full { margin-bottom: 16px; }
+
+  /* Cards */
+  .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .card-header { padding: 14px 20px 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .card-header h2 { font-size: 13px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; }
+  .card-body { padding: 18px 20px; }
+
+  /* Stat cards */
+  .stat-card { padding: 18px 20px; }
+  .stat-label { font-size: 11px; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .stat-value { font-size: 28px; font-weight: 800; color: var(--text); line-height: 1; }
+  .stat-sub { font-size: 12px; color: var(--text-soft); margin-top: 4px; }
+  .stat-value.green { color: var(--green); }
+  .stat-value.orange { color: var(--orange); }
+  .stat-value.blue { color: var(--blue); }
+
+  /* Score bar */
+  .score-section { margin-bottom: 14px; }
+  .score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .score-label { font-size: 12px; color: var(--text-soft); width: 150px; flex-shrink: 0; }
+  .score-bar-wrap { flex: 1; background: var(--gray-light); border-radius: 4px; height: 8px; overflow: hidden; }
+  .score-bar { height: 100%; border-radius: 4px; background: var(--blue); }
+  .score-pts { font-size: 12px; font-weight: 700; color: var(--text); width: 50px; text-align: right; flex-shrink: 0; }
+  .score-total-row { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); margin-top: 6px; }
+  .score-total-label { font-size: 13px; font-weight: 700; color: var(--text); }
+  .score-total-pts { font-size: 22px; font-weight: 800; color: var(--blue); }
+
+  /* Damage */
+  .damage-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .damage-item:last-child { border-bottom: none; }
+  .damage-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+  .dot-high { background: var(--red); }
+  .dot-mod { background: var(--orange); }
+  .dot-low { background: #f59e0b; }
+  .damage-type { font-size: 13px; font-weight: 600; color: var(--text); }
+  .damage-meta { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+  .sev-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+  .sev-mod { background: var(--orange-pale); color: var(--orange); }
+  .sev-low { background: #fef9e7; color: #a16207; }
+
+  /* Zone table */
+  .zone-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .zone-table th { text-align: left; padding: 8px 10px; font-size: 11px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid var(--border); background: var(--gray-light); }
+  .zone-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .zone-table tr:last-child td { border-bottom: none; }
+  .pci-pill { display: inline-block; width: 26px; height: 26px; border-radius: 50%; text-align: center; line-height: 26px; font-size: 12px; font-weight: 800; }
+  .pci-3 { background: var(--green-pale); color: var(--green); }
+  .pci-4 { background: #ecfdf5; color: #059669; }
+  .pci-5 { background: var(--orange-pale); color: var(--orange); }
+  .cond-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .cond-good { background: var(--green-pale); color: var(--green); }
+  .cond-fair { background: var(--orange-pale); color: var(--orange); }
+
+  /* Contact card */
+  .contact-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: 800; flex-shrink: 0; }
+  .contact-name { font-size: 16px; font-weight: 700; color: var(--text); }
+  .contact-title { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+  .contact-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+  .contact-detail { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .contact-detail:last-child { border-bottom: none; }
+  .contact-icon { width: 18px; text-align: center; color: var(--blue); flex-shrink: 0; }
+  .contact-value { color: var(--text); }
+  .contact-value a { color: var(--blue); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+  .verified { font-size: 10px; font-weight: 700; background: var(--green-pale); color: var(--green); padding: 1px 6px; border-radius: 4px; margin-left: 6px; text-transform: uppercase; }
+
+  /* Investment signals */
+  .signal-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .signal-item:last-child { border-bottom: none; }
+  .signal-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .signal-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .signal-text strong { color: var(--text); }
+
+  /* Cadence timeline */
+  .cadence-wrap { position: relative; padding-left: 28px; }
+  .cadence-line { position: absolute; left: 9px; top: 16px; bottom: 16px; width: 2px; background: var(--border); }
+  .cadence-item { position: relative; margin-bottom: 20px; }
+  .cadence-item:last-child { margin-bottom: 0; }
+  .cadence-dot { position: absolute; left: -24px; top: 3px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--blue); background: var(--white); z-index: 1; }
+  .cadence-dot.done { background: var(--blue); }
+  .cadence-dot.active { background: var(--blue); box-shadow: 0 0 0 3px rgba(46,80,144,0.20); }
+  .cadence-day { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; }
+  .cadence-title { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 1px; }
+  .cadence-sub { font-size: 12px; color: var(--text-soft); margin-top: 2px; line-height: 1.4; }
+  .cadence-channel { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; margin-top: 4px; }
+  .ch-email { background: var(--blue-pale); color: var(--blue); }
+  .ch-linkedin { background: #e0f0fb; color: #0a66c2; }
+  .ch-phone { background: var(--green-pale); color: var(--green); }
+
+  /* Outreach log */
+  .log-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .log-table th { text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid var(--border); background: var(--gray-light); }
+  .log-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .log-table tr:last-child td { border-bottom: none; }
+  .status-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .status-pending { background: var(--gray-light); color: var(--gray); }
+  .status-sent { background: var(--blue-pale); color: var(--blue); }
+  .status-opened { background: var(--green-pale); color: var(--green); }
+  .status-replied { background: #d1fae5; color: #065f46; }
+
+  /* Notes */
+  .notes-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 14px 16px; font-size: 13px; line-height: 1.6; color: #78350f; }
+  .notes-box ul { padding-left: 18px; margin-top: 6px; }
+  .notes-box li { margin-bottom: 4px; }
+
+  /* Map placeholder */
+  .map-frame { width: 100%; height: 200px; background: linear-gradient(135deg, #2d3748, #1a202c); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .map-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+  .map-overlay { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+
+  /* Value highlight */
+  .value-highlight { background: linear-gradient(135deg, var(--blue), var(--blue-light)); border-radius: var(--radius); padding: 20px; text-align: center; color: #fff; }
+  .value-highlight .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+  .value-highlight .amount { font-size: 36px; font-weight: 900; margin: 6px 0 4px; }
+  .value-highlight .sub { font-size: 12px; opacity: 0.75; }
+
+  /* Print button */
+  .print-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .print-btn:hover { background: rgba(255,255,255,0.3); }
+  @media print { .print-btn { display: none; } .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Section label */
+  .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft); margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="cassidy-badge">Cassidy Paving</div>
+      <h1 style="margin-top:8px;">50 Constitution Boulevard, Franklin MA</h1>
+      <div class="header-sub">Dell Campus / Franklin Flex Space — Industrial Tech, 39.3 Acres</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="tier-badge">⭐ A-TIER</div>
+    <button class="print-btn" onclick="window.print()">🖨 Print</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ROW 1: KPI Stats -->
+  <div class="grid-3">
+    <div class="card stat-card">
+      <div class="stat-label">Lead Score</div>
+      <div class="stat-value blue">85 <span style="font-size:16px;font-weight:500;color:var(--text-soft)">/100</span></div>
+      <div class="stat-sub">A-Tier · Top Priority</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Est. Job Value</div>
+      <div class="stat-value green">$2.16M</div>
+      <div class="stat-sub">80,000 sq yd · Crack Fill & Sealcoat</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">PCI Rating</div>
+      <div class="stat-value orange">5 <span style="font-size:16px;font-weight:500;color:var(--text-soft)">/ 10</span></div>
+      <div class="stat-sub">Fair — Preservation Window Open</div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Satellite + Score + Contact -->
+  <div class="grid-65-35">
+
+    <!-- Left: Satellite + Zone Analysis -->
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header"><h2>🛰 Satellite Analysis</h2><span style="font-size:12px;color:var(--text-soft);">Imagery © 2026 Airbus / Google</span></div>
+        <div class="card-body" style="padding-bottom:14px;">
+          <div class="map-frame">
+            <img src="https://maps.googleapis.com/maps/api/staticmap?center=42.0588481,-71.3998472&zoom=19&size=640x640&maptype=satellite&key=AIzaSyAvN8XDNoZU6kM_HzGxxl7QB1uHzNJc4fo" alt="Satellite view of 50 Constitution Blvd Franklin MA" onerror="this.style.display='none'">
+            <div class="map-overlay">📍 50 Constitution Blvd, Franklin MA 02038</div>
+          </div>
+          <div style="margin-top:14px;">
+            <div class="section-label">Zone Breakdown</div>
+            <table class="zone-table">
+              <thead>
+                <tr><th>Zone</th><th>PCI</th><th>Condition</th><th>Primary Issue</th><th>% of Lot</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Entrance Apron</strong></td>
+                  <td><span class="pci-pill pci-3">3</span></td>
+                  <td><span class="cond-pill cond-good">Good</span></td>
+                  <td>Dark charcoal — minimal wear</td>
+                  <td style="color:var(--text-soft);">15%</td>
+                </tr>
+                <tr>
+                  <td><strong>Main Lot (North)</strong></td>
+                  <td><span class="pci-pill pci-5">5</span></td>
+                  <td><span class="cond-pill cond-fair">Fair</span></td>
+                  <td>Medium-dark gray oxidation</td>
+                  <td style="color:var(--text-soft);">40%</td>
+                </tr>
+                <tr>
+                  <td><strong>Main Lot (South)</strong></td>
+                  <td><span class="pci-pill pci-5">5</span></td>
+                  <td><span class="cond-pill cond-fair">Fair</span></td>
+                  <td>Oxidation + fading striping</td>
+                  <td style="color:var(--text-soft);">30%</td>
+                </tr>
+                <tr>
+                  <td><strong>Drive Lanes</strong></td>
+                  <td><span class="pci-pill pci-4">4</span></td>
+                  <td><span class="cond-pill cond-fair">Fair</span></td>
+                  <td>Medium-dark gray, early edge wear</td>
+                  <td style="color:var(--text-soft);">10%</td>
+                </tr>
+                <tr>
+                  <td><strong>Perimeter Edges</strong></td>
+                  <td><span class="pci-pill pci-5">5</span></td>
+                  <td><span class="cond-pill cond-fair">Fair</span></td>
+                  <td>Minor edge deterioration</td>
+                  <td style="color:var(--text-soft);">5%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Damage Inventory -->
+      <div class="card">
+        <div class="card-header"><h2>⚠️ Damage Inventory</h2></div>
+        <div class="card-body">
+          <div class="damage-item">
+            <div class="damage-dot dot-mod"></div>
+            <div>
+              <div class="damage-type">Fading / Oxidation <span class="sev-badge sev-mod">Moderate</span></div>
+              <div class="damage-meta">65% of lot · Main parking fields (north + south). Surface shifted from jet black to medium-dark gray — binder oxidizing, 5–10 yrs since last treatment.</div>
+            </div>
+          </div>
+          <div class="damage-item">
+            <div class="damage-dot dot-mod"></div>
+            <div>
+              <div class="damage-type">Striping Faded <span class="sev-badge sev-mod">Moderate</span></div>
+              <div class="damage-meta">40% of lot · Main parking lot. Lines partially readable but fading — directional markings not visible from satellite altitude.</div>
+            </div>
+          </div>
+          <div class="damage-item">
+            <div class="damage-dot dot-low"></div>
+            <div>
+              <div class="damage-type">Edge Deterioration <span class="sev-badge sev-low">Low</span></div>
+              <div class="damage-meta">10% of lot · Perimeter edges along landscaping. Minor crumbling at lot borders; will worsen with freeze-thaw cycles.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Score + Contact + Value -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+
+      <!-- Lead Score Breakdown -->
+      <div class="card">
+        <div class="card-header"><h2>📊 Score Breakdown</h2></div>
+        <div class="card-body">
+          <div class="score-section">
+            <div class="score-row">
+              <div class="score-label">Contact Quality</div>
+              <div class="score-bar-wrap"><div class="score-bar" style="width:83%;background:#2E5090;"></div></div>
+              <div class="score-pts">25/30</div>
+            </div>
+            <div class="score-row">
+              <div class="score-label">Lot Size</div>
+              <div class="score-bar-wrap"><div class="score-bar" style="width:100%;background:#16a34a;"></div></div>
+              <div class="score-pts">25/25</div>
+            </div>
+            <div class="score-row">
+              <div class="score-label">PCI Severity</div>
+              <div class="score-bar-wrap"><div class="score-bar" style="width:60%;background:#c8611a;"></div></div>
+              <div class="score-pts">15/25</div>
+            </div>
+            <div class="score-row">
+              <div class="score-label">Owner Accessibility</div>
+              <div class="score-bar-wrap"><div class="score-bar" style="width:100%;background:#16a34a;"></div></div>
+              <div class="score-pts">20/20</div>
+            </div>
+          </div>
+          <div class="score-total-row">
+            <div class="score-total-label">Total Score</div>
+            <div class="score-total-pts">85 / 100 — A-Tier</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decision Maker -->
+      <div class="card">
+        <div class="card-header"><h2>👤 Decision Maker</h2></div>
+        <div class="card-body">
+          <div class="contact-row">
+            <div class="contact-avatar">PG</div>
+            <div>
+              <div class="contact-name">Peter Genta</div>
+              <div class="contact-title">Managing Partner — MPG Capital LLC</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-value"><a href="mailto:pgenta@mpg-capital.com">pgenta@mpg-capital.com</a> <span class="verified">✓ Verified</span></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📞</div>
+            <div class="contact-value"><a href="tel:+16175123120">+1 617-512-3120</a></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">🔗</div>
+            <div class="contact-value"><a href="https://www.linkedin.com/in/peter-genta-3b944211/" target="_blank">linkedin.com/in/peter-genta-3b944211</a></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">🌐</div>
+            <div class="contact-value"><a href="https://mpg-capital.com/" target="_blank">mpg-capital.com</a></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📍</div>
+            <div class="contact-value">16 Laurel Ave, Wellesley Hills, MA 02481</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Est. Value -->
+      <div class="value-highlight">
+        <div class="label">Estimated Job Value</div>
+        <div class="amount">$2,160,000</div>
+        <div class="sub">80,000 sq yd × $27.00 · Crack Fill & Patch + Sealcoat</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ROW 3: Investment Signals + Cadence -->
+  <div class="grid-2">
+
+    <!-- Investment Signals -->
+    <div class="card">
+      <div class="card-header"><h2>💡 Why Now — Investment Signals</h2></div>
+      <div class="card-body">
+        <div class="signal-item">
+          <div class="signal-icon">☀️</div>
+          <div class="signal-text"><strong>Active cap-ex investment.</strong> Sunnova Energy 3.935 MW solar project recently approved (April 2025). Peter is spending money on the property right now — paving fits the same investment cycle.</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-icon">📅</div>
+          <div class="signal-text"><strong>Property last sold 1997.</strong> 28+ years of ownership means pavement has likely never been fully replaced. Long-term holders respond to "protect what you've built" messaging.</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-icon">🪟</div>
+          <div class="signal-text"><strong>PCI 5 = the ideal window.</strong> Surface is failing softly — oxidation + fading, no structural damage yet. Sealcoat + crack fill now ($27/sqyd) vs. mill & overlay later ($45/sqyd). A $2.16M job now avoids a $3.6M job in 3–5 years.</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-icon">🏢</div>
+          <div class="signal-text"><strong>Franklin Flex Space redevelopment.</strong> Site plan review completed April 2025. The owner is actively improving and repositioning this asset — curb appeal matters.</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-icon">🎯</div>
+          <div class="signal-text"><strong>Small firm, fast decision.</strong> MPG Capital has ~3 employees. Peter makes the call personally — no procurement committee, no RFP process.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outreach Cadence -->
+    <div class="card">
+      <div class="card-header"><h2>📅 Outreach Cadence</h2></div>
+      <div class="card-body">
+        <div class="cadence-wrap">
+          <div class="cadence-line"></div>
+
+          <div class="cadence-item">
+            <div class="cadence-dot active"></div>
+            <div class="cadence-day">Day 1 — March 25, 2026</div>
+            <div class="cadence-title">First Touch: Intro + Analysis Email</div>
+            <div class="cadence-sub">Subject: "50 Constitution Blvd — parking lot assessment." Lead with PCI finding + preservation window angle. Include ballpark range. CTA: 15-min site walkthrough.</div>
+            <span class="cadence-channel ch-email">Email</span>
+          </div>
+
+          <div class="cadence-item">
+            <div class="cadence-dot"></div>
+            <div class="cadence-day">Day 2 — March 26</div>
+            <div class="cadence-title">LinkedIn Connection</div>
+            <div class="cadence-sub">Send connection request with personal note. Reference the Franklin Flex Space project and solar investment — show you've done your homework.</div>
+            <span class="cadence-channel ch-linkedin">LinkedIn</span>
+          </div>
+
+          <div class="cadence-item">
+            <div class="cadence-dot"></div>
+            <div class="cadence-day">Day 7 — April 1</div>
+            <div class="cadence-title">Follow-Up: ROI Angle</div>
+            <div class="cadence-sub">If no reply: "PCI 5 now vs. PCI 7 later" cost comparison email. $2.16M today vs. $3.6M mill & overlay. Short, data-forward. No attachments.</div>
+            <span class="cadence-channel ch-email">Email</span>
+          </div>
+
+          <div class="cadence-item">
+            <div class="cadence-dot"></div>
+            <div class="cadence-day">Day 10 — April 4</div>
+            <div class="cadence-title">Phone Call</div>
+            <div class="cadence-sub">Call MPG Capital at 617-512-3120. Ask for Peter. "Sent an email about your Franklin property — wanted to introduce myself." Offer the free walkthrough directly.</div>
+            <span class="cadence-channel ch-phone">Phone</span>
+          </div>
+
+          <div class="cadence-item">
+            <div class="cadence-dot"></div>
+            <div class="cadence-day">Day 14 — April 8</div>
+            <div class="cadence-title">Solar Angle Email</div>
+            <div class="cadence-sub">Tie paving to the active solar investment. "You're making the roof work harder — the lot should match." ADA striping liability angle as secondary hook.</div>
+            <span class="cadence-channel ch-email">Email</span>
+          </div>
+
+          <div class="cadence-item">
+            <div class="cadence-dot"></div>
+            <div class="cadence-day">Day 21 — April 15</div>
+            <div class="cadence-title">Breakup Email</div>
+            <div class="cadence-sub">"Closing the loop" email. One last low-friction offer: "Happy to leave a written condition assessment in your mailbox — no obligation." Creates a paper trail and leaves the door open.</div>
+            <span class="cadence-channel ch-email">Email</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROW 4: Outreach Log -->
+  <div class="card full">
+    <div class="card-header">
+      <h2>📋 Outreach Log</h2>
+      <span style="font-size:12px;color:var(--text-soft);">Update after each touch</span>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>Touch</th>
+            <th>Date</th>
+            <th>Channel</th>
+            <th>Subject / Message</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>#1</strong></td>
+            <td>Mar 25, 2026</td>
+            <td><span class="cadence-channel ch-email">Email</span></td>
+            <td>50 Constitution Blvd — parking lot assessment</td>
+            <td><span class="status-pill status-pending">Pending</span></td>
+            <td style="color:var(--text-soft);">—</td>
+          </tr>
+          <tr>
+            <td><strong>#2</strong></td>
+            <td>Mar 26, 2026</td>
+            <td><span class="cadence-channel ch-linkedin">LinkedIn</span></td>
+            <td>Connection request — Franklin Flex Space</td>
+            <td><span class="status-pill status-pending">Pending</span></td>
+            <td style="color:var(--text-soft);">—</td>
+          </tr>
+          <tr>
+            <td><strong>#3</strong></td>
+            <td>Apr 1, 2026</td>
+            <td><span class="cadence-channel ch-email">Email</span></td>
+            <td>The math on catching it now vs. later</td>
+            <td><span class="status-pill status-pending">Pending</span></td>
+            <td style="color:var(--text-soft);">—</td>
+          </tr>
+          <tr>
+            <td><strong>#4</strong></td>
+            <td>Apr 4, 2026</td>
+            <td><span class="cadence-channel ch-phone">Phone</span></td>
+            <td>Call MPG Capital · 617-512-3120</td>
+            <td><span class="status-pill status-pending">Pending</span></td>
+            <td style="color:var(--text-soft);">—</td>
+          </tr>
+          <tr>
+            <td><strong>#5</strong></td>
+            <td>Apr 8, 2026</td>
+            <td><span class="cadence-channel ch-email">Email</span></td>
+            <td>While you're investing in the roof…</td>
+            <td><span class="status-pill status-pending">Pending</span></td>
+            <td style="color:var(--text-soft);">—</td>
+          </tr>
+          <tr>
+            <td><strong>#6</strong></td>
+            <td>Apr 15, 2026</td>
+            <td><span class="cadence-channel ch-email">Email</span></td>
+            <td>Closing the loop on 50 Constitution</td>
+            <td><span class="status-pill status-pending">Pending</span></td>
+            <td style="color:var(--text-soft);">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ROW 5: Talking Points / Notes -->
+  <div class="card full">
+    <div class="card-header"><h2>🎯 Scott's Talking Points</h2></div>
+    <div class="card-body">
+      <div class="notes-box">
+        <strong>Before every touch, know this:</strong>
+        <ul>
+          <li><strong>Who you're calling:</strong> Peter Genta is a real estate investor/developer (not a facilities manager). Talk money, not maintenance. Frame paving as asset protection and ROI, not "your lot looks bad."</li>
+          <li><strong>The hook:</strong> He just approved a 3.935 MW solar project — he's in active investment mode on this property. That's your opening: "I noticed you're improving the asset. The lot is next."</li>
+          <li><strong>The number:</strong> $2.16M is a conservative estimate at 80,000 sq yd. On a 39-acre campus, the real paveable area could be higher — flag this as a "starting point pending walkthrough."</li>
+          <li><strong>The urgency:</strong> PCI 5 is the best time to act. Every year it slides toward PCI 7–8, the treatment jumps from crack fill + sealcoat ($27/sqyd) to mill & overlay ($45/sqyd). On 80,000 sqyd that's a $1.4M difference.</li>
+          <li><strong>Objection — "we just did work:"</strong> The solar project is on the roof, not the lot. The parking surface hasn't been touched.</li>
+          <li><strong>The ask:</strong> A free 30-minute walkthrough to confirm the satellite assessment and produce a written estimate. Low risk to him, shows you mean business.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;color:var(--text-soft);font-size:11px;margin-top:24px;">
+    Generated by Paving Intel · Cassidy Paving · 50 Constitution Blvd, Franklin MA · March 25, 2026
+  </div>
+
+</div>
+
+</body>
+</html>
